@@ -251,6 +251,27 @@
     @media (min-width: 600px) {
       .field-row3 { grid-template-columns: repeat(3, 1fr); }
     }
+      /* ===== Estilo tipo Defontana (como Compras, Inventario, EPP, Rendición y RDI; 3-dic-2026) ===== */
+    :root{--durazno:#FBC3AE;--durazno-2:#FDE3D8;--gris-f:#F3F4F6;--gris-b:#E5E7EB;--gris-t:#6B7280;}
+    html, body{background:var(--gris-f);}
+    .app-header{background:#fff;color:var(--azul);border-bottom:1px solid var(--gris-b);box-shadow:none;}
+    .header-title{color:var(--azul);}
+    .header-sub{color:var(--gris-t);opacity:1;}
+    .app-header button{background:#fff!important;border:1px solid var(--naranja)!important;color:var(--naranja)!important;}
+    .logo-header-img{height:38px;width:auto;flex-shrink:0;}
+    .stepper{background:#fff;border-bottom:1px solid var(--gris-b);}
+    .step-btn{color:var(--gris-t);}
+    .step-btn.active{background:var(--durazno-2);color:var(--naranja);border-bottom-color:var(--naranja);font-weight:600;}
+    .step-btn.done{color:var(--azul);}
+    .card{border:none;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+    .card-title{text-transform:none;letter-spacing:0;font-size:15px;border-bottom:1px solid var(--gris-b);padding-bottom:8px;}
+    .btn-primary{background:var(--naranja);border-radius:22px;}
+    .btn-primary:active{background:#B23A1A;}
+    .btn-secondary{color:var(--naranja);border-color:var(--naranja);border-radius:22px;}
+    input:focus, select:focus, textarea:focus{border-color:var(--naranja)!important;box-shadow:0 0 0 2px var(--durazno-2);outline:none;}
+    table th{background:var(--durazno);color:var(--azul);}
+    #gate-overlay{background:var(--gris-f)!important;}
+    .gate-card{border-top:4px solid var(--naranja);box-shadow:0 1px 3px rgba(0,0,0,.08);}
   </style>
 </head>
 <body>
@@ -262,7 +283,7 @@
   ═══════════════════════════════════════════════════ -->
   <div id="gate-overlay">
     <div class="gate-card">
-      <div class="logo-header"><img src="icon-192.png" alt="SENERCOM"></div>
+      <div class="logo-header" style="background:transparent"><img src="logo.png" alt="SENERCOM"></div>
       <h2>Checklist Vehículos SENERCOM</h2>
       <p>Ingrese el código de acceso entregado por Prevención de Riesgos / Administración para continuar.</p>
       <input type="password" id="gate-code" placeholder="Código de acceso" autocomplete="off" inputmode="text">
@@ -274,10 +295,10 @@
   <div id="offline-badge">📵 Sin conexión — el registro se guardará para sincronizar luego</div>
 
   <header class="app-header">
-    <div class="logo-header"><img src="icon-192.png" alt="SENERCOM"></div>
+    <img class="logo-header-img" src="logo.png" alt="SENERCOM">
     <div style="flex:1">
       <div class="header-title">Check List Vehículos</div>
-      <div class="header-sub">SENERCOM Limitada · FOR-SSO-025</div>
+      <div class="header-sub">PWA-SSO-004 REV 0 · FOR-SSO-025 · SENERCOM Limitada</div>
     </div>
     <button onclick="forzarActualizacion()" title="Limpiar caché y actualizar" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;border-radius:7px;padding:6px 10px;font-size:12px;cursor:pointer;">🔄</button>
   </header>

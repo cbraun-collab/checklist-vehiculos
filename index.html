@@ -272,7 +272,18 @@
     table th{background:var(--durazno);color:var(--azul);}
     #gate-overlay{background:var(--gris-f)!important;}
     .gate-card{border-top:4px solid var(--naranja);box-shadow:0 1px 3px rgba(0,0,0,.08);}
-  </style>
+  
+  /* ===== Nota de protección de datos personales (Ley 19.628 / 21.719; 03-12-2026) ===== */
+  .pie-lpdp{background:#fff;color:#6B7280;border-top:1px solid #E5E7EB;font-size:10.5px;text-align:center;padding:10px 16px 14px;line-height:1.5;}
+  #lpdp-banner{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center;}
+  #lpdp-banner .lpdp-caja{background:#fff;width:100%;max-width:620px;border-radius:16px 16px 0 0;padding:20px 20px 26px;max-height:85vh;overflow-y:auto;box-shadow:0 -4px 24px rgba(0,0,0,.18);font-family:inherit;}
+  #lpdp-banner h3{margin:0 0 12px;font-size:15px;color:#003B49;}
+  #lpdp-banner p{font-size:12.5px;color:#1F2937;line-height:1.6;margin:0 0 12px;}
+  #lpdp-banner label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;background:#FDE3D8;border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;font-weight:600;color:#003B49;}
+  #lpdp-banner input{width:20px;height:20px;flex-shrink:0;accent-color:#CF4520;}
+  #lpdp-btn{width:100%;padding:13px;background:#CF4520;color:#fff;border:none;border-radius:22px;font-size:15px;font-weight:700;cursor:pointer;}
+  #lpdp-btn:disabled{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed;}
+</style>
 </head>
 <body>
 
@@ -455,7 +466,25 @@
   <div id="toast"></div>
 
   <!-- SCRIPTS -->
+    <!-- Protección de datos personales: aviso al primer uso y pie (03-12-2026) -->
+  <div id="lpdp-banner" role="dialog" aria-modal="true" aria-labelledby="lpdp-titulo">
+    <div class="lpdp-caja">
+      <h3 id="lpdp-titulo">🔒 Protección de datos personales</h3>
+      <p>Senercom Ltda. trata los datos personales que se ingresan en esta aplicación (nombre de quienes realizan e inspeccionan el chequeo, datos del vehículo y fotos) solo para controlar el estado de los vehículos de la empresa (FOR-SSO-025). Se guardan en Google Drive de la empresa con acceso restringido y no se comparten con terceros ajenos a esa finalidad, salvo obligación legal.</p>
+      <p>Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo escribiendo a <strong>contacto@senercom.cl</strong>. El tratamiento se rige por la Ley N° 19.628, modificada por la Ley N° 21.719, y por la política DOC-SGC-016 de Senercom.</p>
+      <label><input type="checkbox" id="lpdp-check" onchange="document.getElementById('lpdp-btn').disabled=!this.checked"> Entiendo y acepto el tratamiento de los datos conforme a lo informado</label>
+      <button id="lpdp-btn" type="button" disabled onclick="aceptarLpdp()">Continuar</button>
+    </div>
+  </div>
+  <div class="pie-lpdp">Datos tratados conforme a la Ley N° 19.628, modificada por la Ley N° 21.719 · DOC-SGC-016 · contacto@senercom.cl</div>
+
   <script>
+  // ── Protección de datos personales (aviso al primer uso en cada dispositivo) ──
+  const LPDP_KEY = 'senercom_lpdp_checklist_v1';
+  function aceptarLpdp() { try { localStorage.setItem(LPDP_KEY, '1'); } catch (e) {} document.getElementById('lpdp-banner').style.display = 'none'; }
+  function verificarLpdp() { try { if (!localStorage.getItem(LPDP_KEY)) document.getElementById('lpdp-banner').style.display = 'flex'; } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', verificarLpdp); else verificarLpdp();
+
   // ═══════════════════════════════════════════════════════
   //  CONFIGURACIÓN — ajustar aquí
   // ═══════════════════════════════════════════════════════

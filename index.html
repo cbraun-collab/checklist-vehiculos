@@ -479,6 +479,32 @@
   <div class="pie-lpdp">Datos tratados conforme a la Ley N° 19.628, modificada por la Ley N° 21.719 · DOC-SGC-016 · contacto@senercom.cl</div>
 
   <script>
+  // ── Códigos ISO de la app y del formato (listado maestro FOR-SGC-005) ──
+  const CODIGO_APP = 'PWA-SSO-004', CODIGO_FORMATO = 'FOR-SSO-025', REV_APP = '0', FECHA_REV_APP = '03-12-2026';
+  // Encabezado común de los PDF: fondo blanco, logo, título, código del formato y de la app, revisión y fecha
+  function encabezadoISO(doc, titulo, sub, PW, ML, alto, formato, revFormato) {
+    formato = formato || CODIGO_FORMATO;
+    doc.setFillColor(255, 255, 255); doc.rect(0, 0, PW, alto, 'F');
+    doc.setFillColor(207, 69, 32); doc.rect(0, alto, PW, 1.5, 'F');
+    let tx = ML;
+    const logoEl = document.querySelector('.logo-header-img');
+    if (logoEl && logoEl.complete && logoEl.naturalWidth) {
+      try {
+        const cv = document.createElement('canvas'); cv.width = 240; cv.height = Math.round(240 * logoEl.naturalHeight / logoEl.naturalWidth);
+        const cx = cv.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(logoEl, 0, 0, cv.width, cv.height);
+        const lh = Math.min(alto - 6, 18), lw = lh * cv.width / cv.height;
+        doc.addImage(cv.toDataURL('image/png'), 'PNG', ML, (alto - lh) / 2, lw, lh); tx = ML + lw + 4;
+      } catch (e) {}
+    }
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.setTextColor(0, 59, 73); doc.text(titulo, tx, alto / 2 - 1);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(74, 96, 104); doc.text(sub || 'SENERCOM LIMITADA', tx, alto / 2 + 5);
+    const xr = PW - ML;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(207, 69, 32);
+    if (formato) doc.text(formato + '  REV ' + (revFormato != null ? revFormato : REV_APP), xr, alto / 2 - 2, { align: 'right' });
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(74, 96, 104);
+    doc.text(CODIGO_APP + '  REV ' + REV_APP + '  ' + FECHA_REV_APP, xr, alto / 2 + (formato ? 3 : 0), { align: 'right' });
+  }
+
   // ── Protección de datos personales (aviso al primer uso en cada dispositivo) ──
   const LPDP_KEY = 'senercom_lpdp_checklist_v1';
   function aceptarLpdp() { try { localStorage.setItem(LPDP_KEY, '1'); } catch (e) {} document.getElementById('lpdp-banner').style.display = 'none'; }
@@ -955,15 +981,8 @@
     };
 
     // Cabecera
-    doc.setFillColor(...AZUL); doc.rect(0, 0, PW, 22, 'F');
-    doc.setFillColor(...NARANJA); doc.rect(0, 22, PW, 1.5, 'F');
-    doc.setFillColor(...NARANJA); doc.circle(PW - 18, 11, 8, 'F');
-    doc.setFontSize(7); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold');
-    doc.text('SNR', PW - 18, 12.5, { align: 'center' });
-    doc.setFontSize(14); doc.text('CHECK LIST VEHÍCULOS', ML, 10);
-    doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(200,220,225);
-    doc.text('SENERCOM LIMITADA  |  FOR-SSO-025 V0', ML, 17);
-    y = 26;
+    encabezadoISO(doc, 'CHECK LIST VEHÍCULOS', 'SENERCOM LIMITADA', PW, ML, 24);
+    y = 29;
 
     // Datos del vehículo
     doc.setFillColor(...AZUL); doc.rect(ML, y, W, 6, 'F');
@@ -1065,7 +1084,7 @@
     doc.setFontSize(6.3); doc.setFont('helvetica','italic'); doc.setTextColor(...TEXTSEC);
     doc.text('Por fines de auditorías, inspecciones e investigaciones este documento no deberá presentar tachaduras, borraduras ni alteraciones.', PW/2, y + 5, { align: 'center', maxWidth: W - 4 });
     doc.setFont('helvetica','normal'); doc.setTextColor(...AZUL);
-    doc.text(`Generado: ${new Date().toLocaleString('es-CL')}  |  SENERCOM Limitada`, PW/2, y + 10, { align: 'center' });
+    doc.text(`Generado: ${new Date().toLocaleString('es-CL')}  |  SENERCOM Limitada  |  FOR-SSO-025 · ${CODIGO_APP} REV ${REV_APP} ${FECHA_REV_APP}`, PW/2, y + 10, { align: 'center' });
 
     return doc;
   }
